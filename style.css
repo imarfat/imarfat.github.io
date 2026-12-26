@@ -165,7 +165,7 @@ footer p span{margin:0 .2em}
 body{font-size:16px}.intro{font-size:16px}nav{gap:11px}nav a{padding:8px}nav svg{width:24px}
 }
 @media(max-width:720px){
-.grid{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:10px 0 max(82px,calc(64px + env(safe-area-inset-bottom)))}
+.grid{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:10px 0 max(82px,calc(64px + env(safe-area-inset-bottom)))}
 header,.hero,section,.chess-inner{width:88%}
 header{margin-top:0;margin-bottom:clamp(16px,3.5svh,34px)}
 .hero{flex:1;flex-direction:column;align-items:start;justify-content:center;gap:clamp(24px,4.5svh,48px)}
