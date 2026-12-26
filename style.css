@@ -99,8 +99,7 @@ aside{position:sticky;top:max(5vh,calc(50vh - min(20vw,255px)));width:100%;max-w
 .window,.phone,.popup{filter:drop-shadow(0 3px 4px #15132412)}
 .window{position:relative;margin:7% auto 0;background:#fff;border-radius:2.4cqw;padding:4%;box-shadow:0 2cqw 0 -1cqw #f0f3f8,0 4cqw 0 -2cqw #d6deee,0 5cqw 8cqw -3cqw #15233f55;transition:transform .45s}
 .active:hover .window{transform:translateY(-2%) scale(1.025)}
-.window b{display:block;font-size:3cqw;letter-spacing:-.03em}
-.window em{float:right;color:#16765a;background:#def6eb;padding:0 2%;font-size:2.6cqw;font-style:normal;border-radius:1cqw}
+.window b{display:flex;align-items:center;font-size:3cqw;letter-spacing:-.03em}
 .window svg{width:100%;margin-top:3%;stroke:none}
 .bot{animation:travel 4s infinite alternate ease-in-out}
 .one{--dx:288px}.two{--dx:-288px}.three{--dy:154px}
@@ -257,7 +256,7 @@ aside:has(.finder.active) .deck{transform:none}
 .find-brand,.find-field,.find-foot{display:flex;align-items:center;gap:1.6cqw}
 .find-brand{font-size:3.6cqw;letter-spacing:-.04em;font-weight:700;padding:2.6cqw 3.5cqw}
 .find-brand img{width:5.8cqw}
-.find-brand span,.find-foot span{margin-left:auto;color:#756e66;font-size:2.35cqw;letter-spacing:0;font-weight:500}
+.window b span,.find-brand span,.find-foot span{margin-left:auto;color:#756e66;font-size:2.35cqw;letter-spacing:0;font-weight:500}
 .find-field{background:white;border:1px solid #d5cec6;border-radius:2.4cqw;padding:0 2.5cqw;margin:0 3cqw;color:#817d78}
 .find-field:focus-within{border-color:#9d7765;box-shadow:0 0 0 3px #b9876719}
 .find-field svg{width:3.7cqw}
