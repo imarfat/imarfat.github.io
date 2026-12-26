@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 92">
+<style>
+@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+.eyes{transform-origin:42px 38px;animation:blink 4.2s infinite}
+</style>
+<g stroke="#142344" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M43 23V10" />
+<circle cx="43" cy="8" r="5.6" fill="#ffb632"/>
+<path fill="#435aca" d="M19 31H9q-5 0-5 7v7q0 7 6 7h10m44-20h10q5 0 5 7v6q0 7-6 7h-9"/>
+<g fill="#517eff">
+<rect x="22" y="71" width="17" height="15" rx="6" transform="rotate(10 30 78)"/>
+<rect x="46" y="71" width="17" height="15" rx="6" transform="rotate(-10 54 78)"/>
+<path d="M31 54Q19 50 11 63t7 10l13-8m23-12q12-6 19 8t-6 11l-13-7"/>
+</g>
+<rect x="22" y="49" width="40" height="28" rx="12" fill="#eaf3ff"/>
+<path d="M37 67h10" stroke="#366eff"/>
+<rect x="12" y="17" width="60" height="42" rx="17" fill="#f8fbff"/>
+<path d="M17 44q4 11 18 11h20q9 0 13-9" stroke="#b3c9f3" fill="none"/>
+<rect x="22" y="27" width="42" height="23" rx="10" fill="#172845"/>
+<path class="eyes" d="M35 36v5m17-5v5" stroke-width="5.5" stroke="#64efff"/>
+</g></svg>

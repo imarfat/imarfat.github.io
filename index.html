@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan Marfat | Automation &amp; Robotics</title>
+<meta name="description" content="Ivan Marfat, MSc student at FER in Zagreb. Robotics, software projects, and chess.">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png?v=5">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=5">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
+</head>
+<body>
+<div class="welcome" aria-hidden="true"><span class="hand">👋</span><span class="greeting" lang="en">Hello</span></div>
+<main><div class="grid">
+<header><a href="./">Ivan Marfat.</a>
+<div class="tools"><button id="sound" aria-label="Sound effects" title="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg></button><button id="theme" title="Switch theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><g class="sun"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></g><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button></div></header>
+<div class="hero">
+<div class="frame"><div class="portrait" aria-hidden="true"></div></div>
+<div class="intro">
+<p>Hi! I'm Ivan Marfat, and I enjoy</p>
+<h1>Building software that <span>moves</span> the real world.</h1>
+<p class="role">MSc student in Automation &amp; Robotics</p>
+<p class="place">FER, University of Zagreb</p>
+<nav aria-label="Quick links">
+<a href="https://www.linkedin.com/in/ivanmarfat/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.6 1h18.8A1.6 1.6 0 0 1 23 2.6v18.8a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 21.4V2.6A1.6 1.6 0 0 1 2.6 1ZM6 4a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 0 0 6 4ZM4.35 9.2v10.5h3.3V9.2Zm5.4 0v10.5H13v-5.2c0-1.38.25-2.74 1.98-2.74 1.7 0 1.72 1.59 1.72 2.83v5.11H20v-5.77c0-2.83-.61-5-3.92-5a3.44 3.44 0 0 0-3.2 1.76V9.2Z"/></svg></a>
+<a href="https://github.com/imarfat" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.71-3.92-1.37-3.92-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.3-5.3-5.75 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.83 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08a4.49 4.49 0 0 1 1.2 3.13c0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+<a href="mailto:ivan.marfat@fer.hr" aria-label="Shoot me an email"><svg viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg></a>
+<a href="Ivan-Marfat.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF)"><svg viewBox="0 0 24 24"><path d="M4 2h11l5 5v15H4zM15 2v6h5M8 14h8m-8 4h6"/><circle cx="10" cy="8" r="2"/></svg></a>
+</nav>
+</div></div><a class="down" href="#projects">Scroll to explore <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+<section id="projects"><h2>Projects</h2>
+<div class="showcase">
+<div class="stories">
+<h3>Let's dive in</h3>
+<article id="mapf"><small>01 / Robotics</small><h4>Multi-agent pathfinding</h4>
+<p>Three robots need to cross a warehouse. If they all take the shortest route, they might meet head-on in the same aisle.</p>
+<p>My custom planner picks routes and schedules the turns, acceleration and braking so the last robot arrives as early as possible. I test it with simulated Clearpath Husky A300s.</p>
+<div class="tags"><span>Python</span><span>ROS 2</span><span>Gazebo</span></div>
+<a href="https://github.com/imarfat/mapf" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></article>
+<article id="benchmark"><small>02 / Mobile app</small><h4>BenchmarkMe</h4>
+<p>I’m building BenchmarkMe, a mobile app with eight short tests covering reaction time, memory, typing speed and rhythm.</p>
+<p>The app combines performance tracking, daily challenges, and national and global leaderboards to make cognitive benchmarking engaging and competitive.</p>
+<div class="tags"><span>React Native</span><span>Expo</span><span>Supabase</span><span>RevenueCat</span></div></article>
+<article id="tabs"><small>03 / Browser tools</small><h4>Tab Recorder</h4>
+<p>I built Tab Recorder to capture one Chrome tab’s audio without touching the microphone. It keeps recording when you switch tabs, saves progress locally in IndexedDB and can recover audio after a crash.</p>
+
+<div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Manifest V3</span><span>IndexedDB</span></div>
+<div class="tab-links"><a href="https://chromewebstore.google.com/detail/bhapemmhbnnmfjblelecapinlifhgagm">Chrome Web Store ↗</a><a href="https://github.com/imarfat/tab-recorder" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
+<article id="tabfind"><small>04 / Browser tools</small><h4>TabFind</h4>
+<p>I also built TabFind, a Chrome extension that searches page content across all open tabs, extending Chrome’s built-in text search beyond the currently active tab.</p>
+<p>It also checks titles and URLs, ranks the results and takes you straight to the matching passage. Try searching the sample tabs for “memory” or “chess”.</p>
+<div class="tags"><span>Chrome Extensions</span><span>Manifest V3</span><span>React</span></div>
+</article>
+</div>
+<aside aria-label="Project previews">
+<div class="deck">
+<div class="card route"><strong>Three robots.<br>One warehouse.</strong>
+<div class="window"><b>Warehouse 01 <em>Simulation</em></b>
+<svg viewBox="0 0 320 178" aria-label="Illustration of three robots crossing a warehouse">
+<defs><pattern id="cells" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0h16" stroke="#e1e7f2" fill="none"/></pattern>
+<g id="shelf" fill="#c6d3e6"><rect width="74" height="29" rx="4"/><rect x="4" y="3" width="66" height="20" rx="2" fill="#e1e8f4"/></g></defs>
+<rect width="320" height="178" fill="url(#cells)"/>
+<use href="#shelf" x="41" y="14"/><use href="#shelf" x="41" y="75"/><use href="#shelf" x="41" y="136"/>
+<use href="#shelf" x="205" y="14"/><use href="#shelf" x="205" y="75"/><use href="#shelf" x="205" y="136"/>
+<g fill="none" stroke-dasharray="4 5" stroke-width="3"><path stroke="#3568ff" d="M16 59H304"/><path stroke="#ff8852" d="M304 120H16"/><path stroke="#19b595" d="M160 12V166"/></g>
+<g stroke="white" stroke-width="3"><rect class="bot one" x="6" y="49" width="20" height="20" rx="6" fill="#3568ff"/><rect class="bot two" x="294" y="110" width="20" height="20" rx="6" fill="#ff8852"/><rect class="bot three" x="150" y="2" width="20" height="20" rx="6" fill="#19b595"/></g></svg></div></div>
+<div class="card reaction">
+<strong>BenchmarkMe</strong>
+<div class="phone">
+<img class="device" src="assets/phone.svg" alt="">
+<img class="app-screen" src="assets/benchmarkme.png" alt="BenchmarkMe’s test catalog, featuring Visual Memory">
+</div>
+</div>
+<div class="card recorder"><strong>Tab Recorder</strong>
+<div class="popup">
+<div class="brand"><img src="assets/tab-recorder.svg" alt=""><div>Tab Recorder<small>Local &amp; private</small></div><em>Demo</em></div>
+<div class="source"><div><span id="source-name">Current tab</span><span>Audio only</span></div>
+<div><img src="assets/icons/chrome.svg" alt=""><div>Ivan Marfat | Robotics<small>Portfolio preview</small></div></div></div>
+<div class="rec-idle">
+<button id="record" aria-label="Start recording demo" title="Simulate recording"></button>
+<b>Record this tab</b>
+<span>Interactive preview<br>No audio is captured</span>
+</div>
+<div class="rec-live" hidden>
+<span id="status">Recording this tab</span>
+<div class="timer">00:00</div>
+<div class="meter"></div>
+<div class="rec-controls"><button id="pause">Pause</button><button id="stop">Stop</button></div>
+</div>
+<div class="rec-end" hidden><b>Demo complete</b><span id="duration"></span><button id="again">Record again</button></div>
+</div></div>
+<div class="card finder">
+<strong>TabFind</strong>
+<div class="find-popup">
+<div class="find-brand"><img src="assets/tabfind.svg" alt="">TabFind<span>Demo</span></div>
+<div class="find-field">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="find-query" type="search" aria-label="Search sample tabs" autocomplete="off" spellcheck="false" placeholder="Search across all open tabs…" value="memory">
+</div>
+<div id="find-status" role="status"></div>
+<div id="find-results"></div>
+<div class="find-foot">Search stays on your device.<span>↑ ↓ navigate &nbsp; ↵ open</span></div>
+</div>
+</div>
+</div>
+<div class="dots"><button aria-label="Show pathfinding"></button><button aria-label="Show BenchmarkMe"></button><button aria-label="Show Tab Recorder"></button><button aria-label="Show TabFind"></button></div>
+</aside>
+</div></section>
+<section id="skills" aria-labelledby="skills-title">
+<h2 id="skills-title">Skills</h2>
+<div class="skill-grid">
+<div>
+<div class="skill">
+<h3>Robotics &amp; Algorithms</h3>
+<p>I’m interested in how robots sense, decide and move. I use simulation to explore how algorithms and control strategies hold up when sensors are noisy or motors hit their limits.</p>
+<div class="logos"><img src="assets/icons/python.svg" width="32" height="32" title="Python" alt="Python"><img src="assets/icons/cplusplus.svg" width="32" height="32" title="C++" alt="C++"><img src="assets/icons/ros.svg" width="32" height="32" title="ROS 2" alt="ROS 2"><img src="assets/icons/gazebo.svg" width="32" height="32" title="Gazebo" alt="Gazebo"><img src="assets/icons/linux.svg" width="32" height="32" title="Linux" alt="Linux"><img src="assets/icons/git.svg" width="32" height="32" title="Git" alt="Git"><img src="assets/icons/github.svg" width="32" height="32" title="GitHub" alt="GitHub"></div>
+</div>
+<div class="skill">
+<h3>Mobile Development</h3>
+<p>I built BenchmarkMe with React Native and Expo. I use haptic feedback and animations to guide players through each test.</p>
+<div class="logos"><img src="assets/icons/react.svg" width="32" height="32" title="React Native" alt="React Native"><img src="assets/icons/expo.svg" width="32" height="32" title="Expo" alt="Expo"><img src="assets/icons/supabase.svg" width="32" height="32" title="Supabase" alt="Supabase"></div>
+</div>
+</div>
+<div>
+<div class="skill">
+<h3>Frontend &amp; Design</h3>
+<p>I design and build responsive interfaces for the web, from the first layout to the final interaction. I pay particular attention to typography, motion and how the interface responds to input.</p>
+<div class="logos"><img src="assets/icons/html5.svg" width="32" height="32" title="HTML5" alt="HTML5"><img src="assets/icons/css3.svg" width="32" height="32" title="CSS3" alt="CSS3"><img src="assets/icons/javascript.svg" width="32" height="32" title="JavaScript" alt="JavaScript"><img src="assets/icons/typescript.svg" width="32" height="32" title="TypeScript" alt="TypeScript"><img src="assets/icons/react.svg" width="32" height="32" title="React" alt="React"><img src="assets/icons/nextjs.svg" width="32" height="32" title="Next.js" alt="Next.js"><img src="assets/icons/tailwindcss.svg" width="32" height="32" title="Tailwind CSS" alt="Tailwind CSS"><img src="assets/icons/figma.svg" width="32" height="32" title="Figma" alt="Figma"></div>
+</div>
+<div class="skill">
+<h3>Video &amp; Visual Design</h3>
+<p>For four years, I filmed interviews, edited YouTube videos and designed thumbnails and Instagram posts for my school.</p>
+<div class="logos"><img src="assets/icons/premierepro.svg" width="32" height="32" title="Premiere Pro" alt="Premiere Pro"><img src="assets/icons/photoshop.svg" width="32" height="32" title="Photoshop" alt="Photoshop"><img src="assets/icons/davinci-resolve.svg" width="32" height="32" title="DaVinci Resolve" alt="DaVinci Resolve"><img src="assets/icons/canva.svg" width="32" height="32" title="Canva" alt="Canva"></div>
+</div>
+</div>
+</div>
+</section>
+<section id="chess"><div class="chess-inner"><div class="tiles" aria-hidden="true"></div><div><h2>Beyond CS &amp; Robotics<span>.</span></h2>
+<p>I started playing chess in 2020 as a hobby. Things then got slightly out of hand when I won the U1700 category at the 2022 European Amateur Chess Championship in Zagreb. A year later, I played at the World Amateur Championship in Oman.</p>
+<p>From June 2022 to October 2026, I worked as an editor at <a href="https://chessly.com/">Chessly ↗</a>. As the team’s first editor, I worked directly with Levy Rozman. I developed a full course and contributed to many others, from designing exercises around common mistakes to checking the analysis move by move. The part I enjoy most is explaining why the tempting move fails.</p></div></div></section>
+</main>
+<footer>
+<div class="footer-links" role="navigation" aria-label="Footer links"></div>
+<p>Crafted with <span aria-label="love" role="img">❤️‍🔥</span> by Ivan Marfat</p>
+</footer>
+<dialog id="contact" aria-labelledby="contact-title">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="contact-title">Shoot me an email</h2>
+<div class="contact-row">
+<span id="address">ivan.marfat@fer.hr</span>
+<button id="copy-email" title="Copy address" aria-label="Copy address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg></button>
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ivan.marfat%40fer.hr" target="_blank" rel="noopener noreferrer" title="Compose in Gmail" aria-label="Compose in Gmail"><svg viewBox="0 0 24 20" aria-hidden="true" style="stroke:none"><path fill="#4285f4" d="M0 5h5v14H2a2 2 0 0 1-2-2Z"/><path fill="#34a853" d="M19 5h5v12a2 2 0 0 1-2 2h-3Z"/><path fill="#ea4335" d="M5 3l7 5.25L19 3v6l-7 5.25L5 9Z"/><path fill="#c5221f" d="M0 5.25V3a2.5 2.5 0 0 1 4-1L5 3v6Z"/><path fill="#fbbc04" d="M24 5.25V3a2.5 2.5 0 0 0-4-1l-1 1v6Z"/></svg></a>
+</div>
+<p id="copy-status" role="status"></p>
+</dialog>
+<script src="main.js"></script></body></html>
+

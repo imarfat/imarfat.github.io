@@ -1,0 +1,11 @@
+node_modules/
+favicon-options/
+/*.png
+/*.zip
+/*.mp3
+/proof.pdf
+/assets/natsha-switch.mp3
+/assets/switch.wav
+/assets/signal.svg
+.DS_Store
+Thumbs.db
