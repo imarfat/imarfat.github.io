@@ -136,8 +136,6 @@ function select(index){
     dots[i].setAttribute('aria-pressed',current)
     articles[i].classList.toggle('active',current)
   })
-
-  if(!mobile.matches&&index!==2)stopDemo()
 }
 function layout(){
   active=-1
@@ -200,59 +198,70 @@ for(const el of [$('.frame'),aside]){
   }
   el.onpointerleave=()=>tilt(0,0)
 }
-const record=$('#record'), pause=$('#pause'), meter=$('.meter')
-let clock, elapsed=0, since=0
-function recorderView(view){
-  for(const name of ['idle','live','end']) $('.rec-'+name).hidden=name!==view
-  $('#source-name').textContent=view==='live'?'Capturing from':'Current tab'
-}
-function stopDemo(){
-  clearInterval(clock)
-  elapsed=0
-  recorderView('idle')
-}
-function drawTime(){
-  const seconds=Math.floor((elapsed+performance.now()-since)/1000)
-  $('.timer').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
-  meter.style.setProperty('--level',reduced.matches?'60%':(30+Math.random()*65)+'%')
-}
-function runDemo(){
-  since=performance.now()
-  pause.textContent='Pause'
-  $('#status').textContent='Recording this tab'
-  drawTime()
-  clock=setInterval(drawTime,150)
-}
-record.onclick=()=>{
-  tick()
-  recorderView('live')
-  runDemo()
-  pause.focus({preventScroll:true})
-}
-pause.onclick=()=>{
-  tick()
-  if(pause.textContent==='Resume')return runDemo()
-  clearInterval(clock)
-  drawTime()
-  elapsed+=performance.now()-since
-  meter.style.setProperty('--level','0%')
-  pause.textContent='Resume'
-  $('#status').textContent='Recording paused'
-}
-$('#stop').onclick=()=>{
-  tick()
-  if(pause.textContent==='Pause')drawTime()
-  $('#duration').textContent=$('.timer').textContent+' · No audio saved'
-  stopDemo()
-  recorderView('end')
-  $('#again').focus({preventScroll:true})
-}
-$('#again').onclick=()=>{
-  tick()
-  stopDemo()
-  record.focus({preventScroll:true})
-}
 layout()
+
+// Solve the two articulated arm links from the wrist position, viewed from above.
+function setupArm(){
+  const card=$('.control'), shoulder=$('.shoulder'), elbow=$('.elbow'), wrist=$('.wrist')
+  const cube=$('.cube'), impulse=$('.impulse'), correction=$('.correction')
+  const initialRoute=card.querySelector('.initial-route')
+  const arrow=impulse.querySelector('.force-arrow')
+  const base=$('#arm-base'), bx=base.cx.baseVal.value, by=base.cy.baseVal.value
+  const upper=74, lower=67, degrees=180/Math.PI
+  function pose(x,y){
+    const dx=x-bx, dy=y-by, distance=Math.hypot(dx,dy)
+    const cosine=(distance**2+upper**2-lower**2)/(2*distance*upper)
+    const a=Math.atan2(dy,dx)-Math.acos(Math.max(-1,Math.min(1,cosine)))
+    const ex=bx+upper*Math.cos(a), ey=by+upper*Math.sin(a)
+    shoulder.setAttribute('transform','translate('+bx+' '+by+') rotate('+a*degrees+')')
+    elbow.setAttribute('transform','translate('+ex+' '+ey+') rotate('+Math.atan2(y-ey,x-ex)*degrees+')')
+    wrist.setAttribute('transform','translate('+x+' '+y+')')
+  }
+  function draw(t){
+    function ease(start,end){
+      const u=Math.max(0,Math.min(1,(t-start)/(end-start)))
+      return u*u*(3-2*u)
+    }
+    const push=ease(4,25), knock=ease(25,30), recover=ease(54,79)
+    const x=88+64*push+114*recover, y=96-53*knock+53*recover
+    cube.setAttribute('transform','translate('+x+' '+y+')')
+    cube.style.opacity=ease(0,3)-ease(84,89)
+    // Keep the tail fixed and the tip against the block during the impulse.
+    const tip=y+14+18*(1-ease(20,25))+68*ease(32,40)
+    const length=Math.max(0,128-tip)
+    arrow.setAttribute('transform','translate(152 128) scale('+Math.min(1,length/16)+')')
+    arrow.setAttribute('d','M-2 0V'+(12-Math.max(16,length))+'h-6l8-12 8 12h-6V0Z')
+    impulse.style.opacity=ease(19,23)-ease(37,43)
+    // Anchor dashes at the target so they stay still as the path shortens.
+    initialRoute.setAttribute('d','M266 96H'+x)
+    initialRoute.style.opacity=ease(0,3)-ease(33,40)
+    correction.setAttribute('d','M266 96L'+x+' '+y)
+    correction.style.opacity=ease(33,40)-ease(81,87)
+    // Retract before changing lanes, then return after the block fades.
+    const back=27*(ease(31,39)-ease(48,54))
+    pose(x-44-back-178*ease(83,98),96-53*ease(38,48)+53*recover)
+  }
+  let frame, start, visible=false
+  function animate(now){
+    if(start===undefined)start=now
+    draw(((now-start)/80)%100)
+    frame=requestAnimationFrame(animate)
+  }
+  function refresh(){
+    cancelAnimationFrame(frame)
+    start=undefined
+    if(reduced.matches)draw(54)
+    else if(visible && card.classList.contains('active'))frame=requestAnimationFrame(animate)
+  }
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting
+    refresh()
+  }).observe(card)
+  new MutationObserver(refresh).observe(card,{attributeFilter:['class']})
+  reduced.addEventListener('change',refresh)
+  draw(54)
+}
+setupArm()
 
 // Each grid clips its own copy of the same pointer companion.
 const layers=all('.grid,#skills').map(section=>{
@@ -324,94 +333,6 @@ addEventListener('resize',()=>{if(tracking){setDestination();scheduleBot()}})
 for(const name of ['scroll','animationend']){
   addEventListener(name,()=>{if(tracking)scheduleBot()},{passive:true})
 }
-
-// TabFind preview searches only the examples below.
-const samples=[
-  ['BenchmarkMe · Visual Memory','benchmarkme.example/tests','Test your visual memory by recalling the tiles that light up. Each round adds another tile.'],
-  ['Chessly · Pattern recognition','chessly.com/lessons','Chess puzzles train your memory for patterns. Look for checks, captures and threats before calculating a variation.'],
-  ['Robotics lab notes','notes.example/robots','The planner keeps a map of obstacles in memory and updates it when a robot detects a change.'],
-  ['European Amateur Championship','chess.example/events','The 2022 European Amateur Chess Championship took place in Zagreb.'],
-  ['Tab Recorder · Help','recorder.example/help','Record audio from a browser tab and save it locally as a WebM file.']
-]
-const query=$('#find-query'), results=$('#find-results'), statusLine=$('#find-status')
-let selected=0, matches=[], reading=false
-function highlight(text){
-  const node=document.createElement('span')
-  const phrase=query.value.trim().toLowerCase()
-  const at=text.toLowerCase().indexOf(phrase)
-  if(!phrase||at<0){node.textContent=text;return node}
-  const mark=document.createElement('mark')
-  mark.textContent=text.slice(at,at+phrase.length)
-  node.append(text.slice(0,at),mark,text.slice(at+phrase.length))
-  return node
-}
-function showPassage(index){
-  selected=index
-  reading=true
-  const [title,url,body]=matches[index]
-  statusLine.textContent=url
-  const back=document.createElement('button')
-  back.className='back'
-  back.textContent='← Back to matches'
-  back.onclick=()=>{showMatches();results.children[index].focus({preventScroll:true});choose(index)}
-  const heading=document.createElement('b')
-  heading.append(highlight(title))
-  const passage=highlight(body)
-  passage.className='passage'
-  results.replaceChildren(back,heading,passage)
-  results.scrollTop=0
-  back.focus({preventScroll:true})
-}
-function choose(index){
-  selected=index
-  for(const [i,row] of [...results.children].entries())row.classList.toggle('current',i===index)
-  const row=results.children[index]
-  if(!row)return
-  const top=row.getBoundingClientRect().top-results.getBoundingClientRect().top
-  if(top<0)results.scrollTop+=top
-  else if(top+row.offsetHeight>results.clientHeight)results.scrollTop+=top+row.offsetHeight-results.clientHeight
-}
-function showMatches(){
-  reading=false
-  const term=query.value.trim().toLowerCase()
-  const has=text=>text.toLowerCase().includes(term)
-  const score=([title,url])=>Number(has(title))*2+Number(has(url))
-  matches=samples.filter(tab=>tab.some(has)).sort((a,b)=>score(b)-score(a))
-  statusLine.textContent=matches.length ? matches.length+' sample tab'+(matches.length===1?'':'s')+(term?' matched':'') : 'No matches. Try “chess” or “memory”.'
-  results.replaceChildren()
-  matches.forEach(([title,url,body],index)=>{
-    const row=document.createElement('button')
-    const heading=document.createElement('b')
-    heading.append(highlight(title))
-    const text=has(body)?body:url
-    const at=text.toLowerCase().indexOf(term)
-    const start=at<24?0:text.lastIndexOf(" ",at-12)+1
-    row.append(heading,highlight((start?'…':'')+text.slice(start)))
-    row.onclick=()=>showPassage(index)
-    row.onfocus=()=>choose(index)
-    results.append(row)
-  })
-  choose(0)
-}
-query.oninput=showMatches
-query.onfocus=()=>query.select()
-$('.find-popup').addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&reading){
-    e.preventDefault()
-    showMatches()
-    query.focus({preventScroll:true})
-  }else if(!reading&&matches.length){
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-      e.preventDefault()
-      choose((selected+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length)
-      if(e.target!==query)results.children[selected].focus({preventScroll:true})
-    }else if(e.key==='Enter'&&e.target===query){
-      e.preventDefault()
-      showPassage(selected)
-    }
-  }
-})
-showMatches()
 
 const contact=$('#contact'), copyEmail=$('#copy-email')
 for(const link of all('nav a[href^="mailto:"],.footer-links a[href^="mailto:"]')){
