@@ -20,26 +20,27 @@ time{float:right;font-size:10.5pt;color:#093e87;font-weight:700}
 ul{padding-left:18px;margin:2px 0}
 li{margin:4px 0}li::marker{color:#0c408b}
 .row{display:grid;grid-template-columns:145px 1fr;margin:4px 0}
-.row b{color:#0c408b}
+.row b{color:inherit}
+@media print{main>p:first-child{text-align-last:justify}}
 </style></head>
 <body>
 <header><h1>Ivan Marfat</h1>
 Zagreb, Croatia<i>/</i><a href="mailto:ivan.marfat@fer.hr">ivan.marfat@fer.hr</a><i>/</i><a href="https://github.com/imarfat">github.com/imarfat</a></header>
 <main>
-<p>I’m a master’s student in Automation and Robotics at the University of Zagreb’s Faculty of Electrical Engineering and Computing (FER), where I earned my bachelor’s degree in Computer Science. My projects range from coordinating mobile robots to building mobile applications and browser extensions.</p>
+<p>I’m a master’s student in Automation and Robotics at the University of Zagreb’s Faculty of Electrical Engineering and Computing (FER), where I earned my bachelor’s degree in Computer Science. I’ve worked hands-on with physical robots and developed algorithms for motion planning and control in simulation. My software projects range from interactive web and mobile applications to browser extensions for Chrome.</p>
 <h2>Selected projects</h2>
 <p><b><a href="https://github.com/imarfat/mapf">Multi-agent pathfinding</a>.</b> Developed a Python algorithm that schedules collision-free routes to minimize the time until the last robot arrives. It accounts for turns, acceleration and braking. Tested it with three Clearpath Husky A300 robots in a warehouse simulation using ROS 2 Jazzy and Gazebo Harmonic.</p>
+<p><b><a href="https://github.com/imarfat/failure-aware-control">Failure-aware predictive control</a>.</b> Trained a PyTorch model to predict how a block moves as a robot pushes it toward a target in MuJoCo. The controller replans when camera observations diverge from predictions. It reached the target in 92% of 600 trials with external disturbances.</p>
 <p><b>BenchmarkMe.</b> Built a React Native app with eight cognitive tests covering memory, reaction time, typing speed and rhythm. Added score tracking, daily challenges and national and global leaderboards. I’m refining the app before release.</p>
-<p><b><a href="https://github.com/imarfat/tab-recorder">Tab Recorder</a> and TabFind.</b> Built two Chrome extensions. Tab Recorder captures audio from one tab, supports pause and resume, and saves audio locally for recovery after a crash. TabFind searches titles, URLs and page text across open tabs and jumps directly to matching passages.</p>
 <h2>Experience</h2>
 <h3><time>June 2022 – October 2026</time>Chessly &nbsp; / &nbsp; Editor</h3>
-<ul><li>Joined as Chessly’s first editor and worked directly with Levy Rozman on courses in English.</li>
-<li>Created one complete course and contributed to others by designing exercises and explaining both the best move and why tempting alternatives fail.</li>
-<li>Verified each move against the written analysis and proofread lessons before publication.</li></ul>
+<ul><li>Worked directly with Levy Rozman as Chessly’s first editor. Developed a full course and contributed lessons and exercises to many others.</li>
+<li>Designed exercises around common mistakes, showing players how to compare candidate moves and spot the opponent’s strongest reply.</li>
+<li>Reviewed variations for tactical accuracy and edited lesson commentary to explain where a promising line goes wrong and why the recommended move works.</li></ul>
 <h3><time>June 2025 – February 2026</time>XXL2 Gym &nbsp; / &nbsp; Receptionist</h3>
-<p>Staffed the front desk in Zagreb while working remotely for Chessly.</p>
+<ul><li>Staffed the front desk in Zagreb while working remotely for Chessly.</li></ul>
 <h2>Skills</h2>
-<div class="row"><b>Robotics</b><span>Python, C++, ROS 2, Gazebo, multi-agent pathfinding</span></div>
+<div class="row"><b>Robotics</b><span>Python, C++, ROS 2, Gazebo, MuJoCo, PyTorch, multi-agent pathfinding</span></div>
 <div class="row"><b>Web development</b><span>JavaScript, TypeScript, React, Next.js, Tailwind CSS, HTML, CSS</span></div>
 <div class="row"><b>Mobile development</b><span>React Native, Expo, Supabase, RevenueCat</span></div>
 <div class="row"><b>Tools and media</b><span>Git, Linux, Adobe Premiere Pro, Photoshop, DaVinci Resolve</span></div>
